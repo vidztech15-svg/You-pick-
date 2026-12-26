@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Too many options? Let YOU PICK make the call.">
+  <title>YOU PICK — Leave the decision to us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="YOU PICK home"><span class="brand-mark">Y</span><span>YOU PICK<span class="brand-dot">.</span></span></a>
+    <span class="top-note"><span class="live-dot"></span> THE DECISION DEPARTMENT</span>
+    <button class="icon-button" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme">☼</button>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span>✳</span> FOR THE INDECISIVE & THE OVERTHINKERS</div>
+      <h1>Too many options?<br><em>Leave it to us.</em></h1>
+      <p class="intro-copy">Put your choices in. Take a breath. We'll make the call.</p>
+    </section>
+
+    <section class="picker-card" aria-labelledby="pickerTitle">
+      <div class="card-head">
+        <div><div class="step-label">YOUR OPTIONS</div><h2 id="pickerTitle">What are we choosing?</h2></div>
+        <span class="count-pill" id="countPill">0 options</span>
+      </div>
+
+      <div class="quick-picks" aria-label="Quick option sets">
+        <button class="preset" data-preset="food">🍜 What to eat</button>
+        <button class="preset" data-preset="movies">🎬 Movie night</button>
+        <button class="preset" data-preset="plans">🎉 Where to go</button>
+        <button class="preset" data-preset="chores">🧹 Who does it</button>
+      </div>
+
+      <form id="optionForm" class="entry-row">
+        <label class="sr-only" for="optionInput">Add an option</label>
+        <input id="optionInput" maxlength="64" autocomplete="off" placeholder="Type an option..." required>
+        <button class="add-button" type="submit" aria-label="Add option">+</button>
+      </form>
+      <div class="helper-line"><span>↵</span> Press enter to add each option</div>
+
+      <div class="options-area" id="optionsArea">
+        <div class="empty-state" id="emptyState"><span class="empty-icon">✳</span><span>Your options will show up here.</span><small>Add at least two to get started.</small></div>
+        <ul class="option-list" id="optionList" aria-label="Your options"></ul>
+      </div>
+
+      <div class="card-footer">
+        <button class="text-button" id="clearButton" type="button">Clear all</button>
+        <label class="toggle-label"><input type="checkbox" id="noRepeat" checked><span class="toggle-ui"></span><span>Don't repeat picks</span></label>
+      </div>
+
+      <button class="pick-button" id="pickButton" type="button" disabled>
+        <span class="pick-spark">✳</span><span>PICK FOR ME</span><span class="pick-arrow">↗</span>
+      </button>
+      <p class="pick-hint" id="pickHint">Add at least 2 options. We'll handle the hard part.</p>
+    </section>
+
+    <section class="result-card" id="resultCard" aria-live="polite" hidden>
+      <div class="result-top"><span class="step-label">THE DECISION IS IN</span><span class="result-confetti">✳</span></div>
+      <p class="result-kicker">And the winner is...</p>
+      <div class="winner" id="winnerText">—</div>
+      <div class="result-actions">
+        <button class="share-button" id="shareButton" type="button">↗ Share result</button>
+        <button class="again-button" id="againButton" type="button">Pick again ↻</button>
+      </div>
+      <p class="result-foot">The decision has been made. No appeals. 😌</p>
+    </section>
+
+    <section class="history-section" id="historySection" hidden>
+      <div class="history-heading"><div><div class="step-label">THE RECORD</div><h2>Previous picks</h2></div><button class="text-button" id="clearHistory" type="button">Clear history</button></div>
+      <ol id="historyList" class="history-list"></ol>
+    </section>
+
+    <section class="bottom-note"><span>✳</span><p>Big decisions. Tiny decisions. Decisions about dinner.<br><strong>Sometimes you just need a little nudge.</strong></p></section>
+  </main>
+
+  <footer><span>YOU PICK © <span id="year"></span></span><span>MADE FOR THE “I DON'T KNOW, YOU CHOOSE” PEOPLE.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
